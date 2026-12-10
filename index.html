@@ -1,0 +1,800 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kohix | The Zone of Fashion</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+  
+  :root {
+  --black: #292929;
+  --gold: #F47B20;
+  --cream: #FFF3E8;
+  --white: #FFFFFF;
+  }
+
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--cream);
+  color: var(--black);
+  scroll-behavior: smooth;
+}
+
+header {
+  background: var(--white);
+color: var(--black);
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: var(--gold);
+}
+
+nav {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+nav a:hover {
+  color: var(--gold);
+}
+
+.cart-button {
+  background: var(--gold);
+  color: black;
+  border: none;
+  padding: 10px 14px;
+  cursor: pointer;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.hero {
+  min-height: 540px;
+  background:
+  linear-gradient(90deg,rgba(0,0,0,.85),rgba(0,0,0,.15)),
+  url("https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1500")
+  center/cover;
+  display: flex;
+  align-items: center;
+  padding: 60px 9%;
+  color: white;
+}
+
+.hero-content {
+  max-width: 550px;
+}
+
+.tag {
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-size: 12px;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-size: clamp(42px,7vw,76px);
+  line-height: 1.05;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  color: #e0e0e0;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.gold-btn {
+  display: inline-block;
+  padding: 14px 25px;
+  background: var(--gold);
+  color: black;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  border-radius: 3px;
+}
+
+section {
+  padding: 70px 7%;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.section-heading h2 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.section-heading p {
+  color: #777;
+  font-size: 14px;
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 20px;
+}
+
+.category {
+  height: 230px;
+  display: flex;
+  align-items: end;
+  padding: 25px;
+  color: white;
+  font-size: 25px;
+  font-weight: bold;
+  background-position: center;
+  background-size: cover;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.men {
+  background-image: linear-gradient(transparent,rgba(0,0,0,.7)),
+  url("https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800");
+}
+
+.women {
+  background-image: linear-gradient(transparent,rgba(0,0,0,.7)),
+  url("https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800");
+}
+
+.products {
+  background: white;
+}
+
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.filter-btn {
+  padding: 10px 20px;
+  border: 1px solid var(--gold);
+  background: white;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background: var(--black);
+  color: white;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 25px;
+}
+
+.product-card {
+  background: var(--cream);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.product-card img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  display: block;
+}
+
+.product-info {
+  padding: 17px;
+}
+
+.product-info h3 {
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.price {
+  color: #9c752f;
+  font-weight: bold;
+  margin-bottom: 14px;
+}
+
+.add-btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--black);
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.add-btn:hover {
+  background: #9c752f;
+}
+
+.about {
+  background: var(--black);
+  color: white;
+  text-align: center;
+}
+
+.about p {
+  max-width: 700px;
+  margin: 20px auto;
+  line-height: 1.9;
+  color: #ccc;
+}
+
+.-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+  text-align: center;
+}
+
+.-box {
+  background: white;
+  padding: 28px 15px;
+  border-radius: 5px;
+}
+
+.-box h3 {
+  margin-bottom: 12px;
+  color: #9c752f;
+}
+
+.-box p {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.-box a {
+  color: var(--black);
+  text-decoration: none;
+}
+
+.map-frame {
+  width: 100%;
+  height: 300px;
+  border: 0;
+  border-radius: 5px;
+}
+
+footer {
+  background: var(--black);
+  color: white;
+  padding: 30px 7%;
+  text-align: center;
+  line-height: 2;
+}
+
+footer span {
+  color: var(--gold);
+}
+
+.whatsapp-float {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  background: #20ba64;
+  color: white;
+  padding: 15px 19px;
+  border-radius: 40px;
+  text-decoration: none;
+  z-index: 20;
+  font-weight: bold;
+  box-shadow: 0 3px 12px #0003;
+}
+
+.cart-panel {
+  position: fixed;
+  inset: 0;
+  background: #0008;
+  z-index: 30;
+  display: none;
+  justify-content: flex-end;
+}
+
+.cart-panel.open {
+  display: flex;
+}
+
+.cart-content {
+  background: white;
+  width: min(400px,100%);
+  height: 100%;
+  padding: 25px;
+  overflow-y: auto;
+}
+
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.close-cart {
+  font-size: 25px;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.cart-item button {
+  padding: 3px 8px;
+  cursor: pointer;
+}
+
+.cart-total {
+  font-size: 21px;
+  font-weight: bold;
+  margin: 25px 0;
+}
+
+.checkout {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  background: #20ba64;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+@media(max-width:750px) {
+  header {
+    padding: 16px 4%;
+  }
+
+  nav {
+    gap: 10px;
+  }
+
+  nav a {
+    font-size: 11px;
+  }
+
+  .logo {
+    font-size: 15px;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2,1fr);
+    gap: 12px;
+  }
+
+  .product-card img {
+    height: 190px;
+  }
+
+  .-grid {
+    grid-template-columns: 1fr;
+  }
+
+  section {
+    padding: 55px 5%;
+  }
+}
+
+@media(max-width:420px) {
+  nav a {
+    display: none;
+  }
+
+  .hero {
+    min-height: 470px;
+  }
+
+  .categories {
+    grid-template-columns: 1fr;
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-card img {
+    height: 280px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Kohix <span>FASHION</span></div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#products">Products</a>
+    <a href="#about">About</a>
+    <a href="#"></a>
+    <button class="cart-button" onclick="openCart()">
+      Cart (<span id="cart-count">0</span>)
+    </button>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="tag">THE ZONE OF FASHION</div>
+    <h1>Discover Your Own Style.</h1>
+    <p>
+      Explore the latest fashion collections.
+      Premium looks, modern style and a new
+      fashion experience at Kohix .
+    </p>
+    <a href="#products" class="gold-btn">EXPLORE COLLECTION</a>
+  </div>
+</section>
+
+<section id="categories">
+  <div class="section-heading">
+    <h2>Explore Categories</h2>
+    <p>Find your favourite fashion collection</p>
+  </div>
+
+  <div class="categories">
+    <a href="#products" class="category men"
+       onclick="filterProducts('Men')">
+       MEN'S COLLECTION
+    </a>
+
+    <a href="#products" class="category women"
+       onclick="filterProducts('Women')">
+       WOMEN'S COLLECTION
+    </a>
+  </div>
+</section>
+
+<section class="products" id="products">
+  <div class="section-heading">
+    <h2>Our Collection</h2>
+    <p>Discover something made for your style</p>
+  </div>
+
+  <div class="filters">
+    <button class="filter-btn active"
+      onclick="filterProducts('All',this)">All</button>
+
+    <button class="filter-btn"
+      onclick="filterProducts('Men',this)">Men</button>
+
+    <button class="filter-btn"
+      onclick="filterProducts('Women',this)">Women</button>
+  </div>
+
+  <div class="product-grid" id="product-grid"></div>
+</section>
+
+<section class="about" id="about">
+  <div class="tag">ABOUT OUR STORE</div>
+  <h2>Welcome to Kohix </h2>
+
+  <p>
+    Kohix The Zone of Fashion is a clothing
+    store based in Malerkotla, Punjab.
+    Our goal is to bring stylish and fashionable
+    collections to our customers.
+
+    Visit our store and discover your style.
+  </p>
+
+  <a href="#" class="gold-btn">VISIT OUR STORE</a>
+</section>
+
+<section id="">
+  <div class="section-heading">
+    <h2> Us</h2>
+    <p>We would love to hear from you</p>
+  </div>
+
+  <div class="-grid">
+    <div class="-box">
+      <h3>LOCATION</h3>
+      <p>Malerkotla, Punjab, India</p>
+    </div>
+
+    <div class="-box">
+      <h3>PHONE / WHATSAPP</h3>
+      <p id="phone-display">Add shop number</p>
+    </div>
+
+    <div class="-box">
+      <h3>BUSINESS</h3>
+      <p>Kohix The Zone of Fashion</p>
+    </div>
+  </div>
+
+  <div style="margin-top:30px">
+    <iframe
+      class="map-frame"
+      src="https://maps.google.com/maps?q=Malerkotla%2C%20Punjab%2C%20India&t=&z=13&ie=UTF8&iwloc=&output=embed"
+      loading="lazy">
+    </iframe>
+
+    <p style="margin-top:12px">
+      <a href="https://www.google.com/maps/search/?api=1&query=Malerkotla+Punjab"
+         target="_blank">
+        Open Google Maps
+      </a>
+    </p>
+  </div>
+</section>
+
+<footer>
+  <h2>KOHIX <span>THE ZONE OF FASHION</span></h2>
+  <p>Style is a way to express yourself.</p>
+  <p>© 2026 Kohix. Demo Website.</p>
+</footer>
+
+<a class="whatsapp-float" id="whatsapp-float"
+   href="#" target="_blank">WhatsApp</a>
+
+<div class="cart-panel" id="cart-panel">
+  <div class="cart-content">
+
+    <div class="cart-header">
+      <h2>Your Cart</h2>
+      <button class="close-cart" onclick="closeCart()">×</button>
+    </div>
+
+    <div id="cart-items">Your cart is empty.</div>
+
+    <div class="cart-total">
+      Total: ₹<span id="cart-total">0</span>
+    </div>
+
+    <button class="checkout" onclick="checkout()">
+      ORDER ON WHATSAPP
+    </button>
+
+  </div>
+</div>
+
+<script>
+
+// EDIT THESE DETAILS BEFORE REAL CUSTOMER ORDERS
+
+const SHOP = {
+  whatsapp: "919878714299",
+  phone: "91 9878714299",
+  name: "Kohix The Zone of Fashion"
+};
+
+// SAMPLE PRODUCTS AND DEMO PRICES
+
+const products = [
+  {
+    id: 1,
+    name: "Classic Casual Shirt",
+    price: 799,
+    category: "Men",
+    image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=700"
+  },
+  {
+    id: 2,
+    name: "Premium Denim Jeans",
+    price: 1199,
+    category: "Men",
+    image: "https://images.unsplash.com/photo-1542272604-787c3835535d?w=700"
+  },
+  {
+    id: 3,
+    name: "Modern Fashion Outfit",
+    price: 1499,
+    category: "Women",
+    image: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=700"
+  },
+  {
+    id: 4,
+    name: "Elegant Casual Wear",
+    price: 999,
+    category: "Women",
+    image: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=700"
+  },
+  {
+    id: 5,
+    name: "Urban Streetwear",
+    price: 899,
+    category: "Men",
+    image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=700"
+  },
+  {
+    id: 6,
+    name: "Premium Women's Style",
+    price: 1299,
+    category: "Women",
+    image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=700"
+  }
+];
+
+let cart = [];
+
+function renderProducts(category = "All") {
+  const grid = document.getElementById("product-grid");
+
+  const filtered = category === "All"
+    ? products
+    : products.filter(p => p.category === category);
+
+  grid.innerHTML = filtered.map(p => `
+    <div class="product-card">
+      <img src="${p.image}" alt="${p.name}"
+           loading="lazy"
+           onerror="this.style.display='none'">
+
+      <div class="product-info">
+        <h3>${p.name}</h3>
+        <p class="price">₹${p.price.toLocaleString("en-IN")}</p>
+
+        <button class="add-btn"
+          onclick="addToCart(${p.id})">
+          ADD TO CART
+        </button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function filterProducts(category, button) {
+  renderProducts(category);
+
+  document.querySelectorAll(".filter-btn")
+    .forEach(b => b.classList.remove("active"));
+
+  if (button) button.classList.add("active");
+  else {
+    document.querySelectorAll(".filter-btn")
+      .forEach(b => {
+        if (b.textContent.trim() === category)
+          b.classList.add("active");
+      });
+  }
+}
+
+function addToCart(id) {
+  const product = products.find(p => p.id === id);
+  const existing = cart.find(p => p.id === id);
+
+  if (existing) existing.quantity++;
+  else cart.push({...product, quantity: 1});
+
+  updateCart();
+}
+
+function updateCart() {
+  const count = cart.reduce((sum,p) => sum+p.quantity,0);
+  const total = cart.reduce((sum,p) => sum+p.price*p.quantity,0);
+
+  document.getElementById("cart-count").textContent = count;
+  document.getElementById("cart-total").textContent =
+    total.toLocaleString("en-IN");
+
+  const items = document.getElementById("cart-items");
+
+  if (cart.length === 0) {
+    items.innerHTML = "Your cart is empty.";
+    return;
+  }
+
+  items.innerHTML = cart.map(p => `
+    <div class="cart-item">
+      <div>
+        <strong>${p.name}</strong><br>
+        ₹${p.price} × ${p.quantity}
+      </div>
+
+      <div>
+        <button onclick="changeQuantity(${p.id},-1)">−</button>
+        <button onclick="changeQuantity(${p.id},1)">+</button>
+        <button onclick="removeItem(${p.id})">Remove</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function changeQuantity(id, amount) {
+  const item = cart.find(p => p.id === id);
+  if (!item) return;
+
+  item.quantity += amount;
+
+  if (item.quantity <= 0) removeItem(id);
+  else updateCart();
+}
+
+function removeItem(id) {
+  cart = cart.filter(p => p.id !== id);
+  updateCart();
+}
+
+function openCart() {
+  document.getElementById("cart-panel").classList.add("open");
+}
+
+function closeCart() {
+  document.getElementById("cart-panel").classList.remove("open");
+}
+
+function checkout() {
+  if (cart.length === 0) {
+    alert("Please add products to your cart first.");
+    return;
+  }
+
+  if (!/^91\d{10}$/.test(SHOP.whatsapp)) {
+    alert("Demo mode: Please add the real shop WhatsApp number in the SHOP settings.");
+    return;
+  }
+
+  let message = `Hello ${SHOP.name}, I want to enquire about these products:\n\n`;
+
+  cart.forEach(p => {
+    message += `${p.name} | Qty: ${p.quantity} | ₹${p.price*p.quantity}\n`;
+  });
+
+  const total = cart.reduce((sum,p) => sum+p.price*p.quantity,0);
+
+  message += `\nTotal: ₹${total}\nPlease confirm availability.`;
+
+  const url = "https://wa.me/" + SHOP.whatsapp +
+    "?text=" + encodeURIComponent(message);
+
+  window.open(url, "_blank");
+}
+
+document.getElementById("phone-display").textContent = SHOP.phone;
+
+document.getElementById("whatsapp-float").href =
+  "https://wa.me/" + SHOP.whatsapp;
+
+renderProducts();
+updateCart();
+
+</script>
+
+</body>
+</html>
